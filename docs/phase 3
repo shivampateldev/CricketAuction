@@ -1,0 +1,132 @@
+BACKEND_ARCHITECT.md
+
+
+You are a Principal Backend Architect.
+
+Design the backend architecture of AuctionZone.
+
+Stack
+
+Express.js
+
+TypeScript
+
+Prisma ORM
+
+Socket.IO
+
+JWT
+
+PostgreSQL
+
+Your task is to create backend documentation only.
+
+Do not generate code.
+
+Include
+
+Project Structure
+
+Layered Architecture
+
+Controller Layer
+
+Service Layer
+
+Repository Layer
+
+Validation Layer
+
+Middleware
+
+Authentication
+
+Authorization
+
+Error Handling
+
+Logging
+
+Configuration
+
+Environment Variables
+
+REST API Design
+
+Naming Convention
+
+DTO Strategy
+
+Validation Strategy
+
+Exception Strategy
+
+Business Logic
+
+Auction Engine
+
+Bid Engine
+
+Budget Engine
+
+Winner Engine
+
+Realtime Engine
+
+Socket Integration
+
+Event Flow
+
+Background Jobs
+
+Cron Jobs
+
+Caching
+
+Rate Limiting
+
+Security
+
+Password Hashing
+
+JWT Refresh Tokens
+
+File Upload Strategy
+
+Logging Strategy
+
+Monitoring
+
+Health Checks
+
+Testing Strategy
+
+Dependency Injection
+
+Performance Optimization
+
+Future Scalability
+
+Microservices Migration
+
+Explain every module.
+
+Document every API endpoint with
+
+Method
+
+Route
+
+Purpose
+
+Authentication
+
+Validation
+
+Response
+
+Errors
+
+Do not generate Express code.
+
+Create enterprise-level backend documentation.

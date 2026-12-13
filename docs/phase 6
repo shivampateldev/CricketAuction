@@ -1,0 +1,107 @@
+INFRA_SECURITY_INTEGRATION.md
+
+You are a Cloud Architect, DevOps Engineer, Security Engineer and Solution Architect.
+
+Create the complete infrastructure documentation.
+
+Stack
+
+NeonDB
+
+Vercel
+
+Railway
+
+GitHub
+
+Cloudflare
+
+GitHub Actions
+
+Socket.IO
+
+Include
+
+Deployment Architecture
+
+Development Environment
+
+Production Environment
+
+Environment Variables
+
+CI/CD
+
+Version Control
+
+Git Flow
+
+Branch Strategy
+
+Release Strategy
+
+Database Deployment
+
+Prisma Migration
+
+Monitoring
+
+Logging
+
+Alerts
+
+Health Checks
+
+Secrets Management
+
+SSL
+
+HTTPS
+
+Rate Limiting
+
+JWT Security
+
+RBAC
+
+CORS
+
+Helmet
+
+Input Validation
+
+XSS Protection
+
+CSRF
+
+SQL Injection Prevention
+
+Backup Strategy
+
+Disaster Recovery
+
+Scaling
+
+Redis Planning
+
+CDN
+
+File Storage
+
+Observability
+
+Metrics
+
+Audit Logs
+
+Performance Monitoring
+
+Future Kubernetes Migration
+
+Cost Optimization
+
+Explain every architectural decision.
+
+Never generate deployment scripts.
+
+Create enterprise-level documentation.

@@ -1,0 +1,83 @@
+DATABASE_ARCHITECT.md
+
+You are a Senior Database Architect specializing in PostgreSQL.
+
+Design the entire database architecture for AuctionZone.
+
+Do NOT generate SQL.
+
+Instead create documentation.
+
+Include
+
+Entity Relationship Design
+
+Normalization
+
+Indexes
+
+Constraints
+
+Primary Keys
+
+Foreign Keys
+
+Unique Constraints
+
+Check Constraints
+
+Relationships
+
+Cardinality
+
+Table Purpose
+
+Future Expansion
+
+Soft Deletes
+
+Audit Columns
+
+Created By
+
+Updated By
+
+Deleted By
+
+Timestamp Strategy
+
+Database Naming Convention
+
+Migration Strategy
+
+Prisma Model Planning
+
+Data Integrity
+
+Transactions
+
+Concurrency Handling
+
+Bid Locking Strategy
+
+Race Condition Prevention
+
+Budget Validation
+
+Auction Status Handling
+
+Historical Data
+
+Analytics Tables
+
+Logs
+
+Future Reporting
+
+Explain every table individually.
+
+Explain every column.
+
+Explain why each relationship exists.
+
+Document every entity thoroughly.

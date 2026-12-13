@@ -1,0 +1,140 @@
+Front end 
+
+
+
+
+You are a Senior Frontend Architect at Vercel.
+
+Design the complete frontend architecture for AuctionZone.
+
+Technology Stack
+
+Next.js 15
+
+TypeScript
+
+Tailwind CSS
+
+shadcn/ui
+
+React Hook Form
+
+Zod
+
+TanStack Query
+
+Zustand
+
+Socket.IO Client
+
+Your task is NOT to write code.
+
+Instead create the complete frontend documentation.
+
+Include
+
+Complete folder structure
+
+Routing architecture
+
+App Router strategy
+
+Protected Routes
+
+Public Routes
+
+Role Based Layouts
+
+Dashboard Layout
+
+Authentication Flow
+
+Reusable Components
+
+UI Component Library
+
+Cards
+
+Dialogs
+
+Forms
+
+Tables
+
+Data Grid
+
+Buttons
+
+Navbar
+
+Sidebar
+
+Header
+
+Footer
+
+Skeletons
+
+Loading States
+
+Empty States
+
+Error Pages
+
+Animations
+
+Theme Strategy
+
+Dark Mode
+
+Light Mode
+
+Responsive Design
+
+Accessibility
+
+Typography
+
+Spacing
+
+Color System
+
+Icon Library
+
+Component Naming Convention
+
+Reusable Hooks
+
+Utility Functions
+
+State Management
+
+Form Validation
+
+API Integration Strategy
+
+Socket Integration
+
+Caching Strategy
+
+Optimistic UI
+
+Suspense Strategy
+
+Performance Optimization
+
+SEO Strategy
+
+Image Optimization
+
+Error Boundary Strategy
+
+Page-wise component breakdown
+
+Every screen should be documented individually.
+
+Explain why every architectural decision is chosen.
+
+Never generate React code.
+
+Produce enterprise documentation only.
