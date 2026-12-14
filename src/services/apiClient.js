@@ -2,7 +2,8 @@ import axios from "axios";
 import { useAuthStore } from "../state/authStore";
 import { auth } from "../config/firebase";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1";
+const rawBase = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
+const API_BASE_URL = rawBase.endsWith("/api/v1") ? rawBase : `${rawBase}/api/v1`;
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
