@@ -96,15 +96,23 @@ export const rtmEngine = {
       const player = players[0];
       if (!player) throw new NotFoundError("Player not found");
 
-      if (player.status !== PLAYER_STATUS.RTM_PENDING || player.rtm_status !== "pending") {
+      const isRtmPending = player.status === PLAYER_STATUS.RTM_PENDING && player.rtm_status === "pending";
+      const isLiveEligible =
+        player.status === PLAYER_STATUS.ON_BLOCK &&
+        Boolean(player.rtm_eligible) &&
+        Boolean(player.previous_team_id) &&
+        Boolean(player.current_bid_team_id) &&
+        player.current_bid_team_id !== player.previous_team_id;
+
+      if (!isRtmPending && !isLiveEligible) {
         throw new ConflictError("Player is not available for RTM");
       }
 
-      if (player.rtm_expires_at && new Date(player.rtm_expires_at).getTime() < Date.now()) {
+      if (isRtmPending && player.rtm_expires_at && new Date(player.rtm_expires_at).getTime() < Date.now()) {
         throw new ConflictError("RTM decision window has expired");
       }
 
-      const rtmTeamId: string | null = player.rtm_team_id;
+      const rtmTeamId: string | null = isRtmPending ? player.rtm_team_id : player.previous_team_id;
       if (!rtmTeamId) throw new ConflictError("No eligible RTM team");
 
       const teams = await tx.$queryRaw<any[]>`

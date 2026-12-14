@@ -35,6 +35,9 @@ export const bidEngine = {
         if (player.status !== PLAYER_STATUS.ON_BLOCK) {
           throw new ConflictError("This player is not currently up for bidding");
         }
+        if (player.currentBidTeamId && player.currentBidTeamId === input.teamId) {
+          throw new ConflictError("Your team currently holds the highest bid");
+        }
 
         const rules = (auction.rules as AuctionRules) ?? {};
         const increment = rules.bidIncrement ?? 100;

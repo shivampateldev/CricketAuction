@@ -200,7 +200,7 @@ export const LiveAuctionPage = () => {
                     key={inc}
                     type="button"
                     onClick={() => submitBid(currentBidValue + inc)}
-                    disabled={isBidding}
+                    disabled={isBidding || lastBid?.teamId === myTeam?.id}
                     className="flex-col gap-0.5 py-3"
                   >
                     <span className="text-base font-bold leading-none">+{inc}</span>
@@ -210,6 +210,38 @@ export const LiveAuctionPage = () => {
                   </Button>
                 ))}
               </div>
+              {lastBid?.teamId === myTeam?.id && (
+                <p className="mt-2 text-xs font-medium text-muted-foreground">
+                  Your team currently holds the highest bid.
+                </p>
+              )}
+              {(() => {
+                const rtmCardsLeft = myTeam?.rtmCardsRemaining ?? 1;
+                const isPrevTeam = Boolean(currentPlayer?.previousTeamId && currentPlayer.previousTeamId === myTeam?.id);
+                const hasOtherBid = Boolean(lastBid?.teamId && lastBid.teamId !== myTeam?.id);
+                const canExerciseRtm = Boolean(currentPlayer?.rtmEligible && isPrevTeam && rtmCardsLeft > 0 && hasOtherBid);
+                let rtmReason = null;
+                if (rtmCardsLeft <= 0) rtmReason = "No RTM cards remaining.";
+                else if (!isPrevTeam) rtmReason = "Not your previous-season player.";
+                else if (!hasOtherBid) rtmReason = "Waiting for another team's highest bid.";
+                return (
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+                    <span className="text-xs text-muted-foreground">
+                      RTM Cards: <strong>{rtmCardsLeft}</strong>
+                      {rtmReason ? ` · ${rtmReason}` : ""}
+                    </span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      disabled={!canExerciseRtm}
+                      onClick={() => sendRtmDecision(currentPlayer.id, "exercise")}
+                    >
+                      Exercise RTM
+                    </Button>
+                  </div>
+                );
+              })()}
               {bidError && <p className="mt-2 text-sm text-destructive">{bidError}</p>}
             </Card>
           )}
