@@ -20,7 +20,7 @@ export const LiveAuctionPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const { placeBid } = useAuctionSocket(id);
+  const { placeBid, sendRtmDecision } = useAuctionSocket(id);
   const { muted, toggleMute } = useSoundEffects();
 
   const currentPlayer = useLiveAuctionStore((s) => s.currentPlayer);
@@ -28,6 +28,7 @@ export const LiveAuctionPage = () => {
   const lastResult = useLiveAuctionStore((s) => s.lastResult);
   const auctionEnded = useLiveAuctionStore((s) => s.auctionEnded);
   const waitingForPick = useLiveAuctionStore((s) => s.waitingForPick);
+  const rtmOffer = useLiveAuctionStore((s) => s.rtmOffer);
 
   const [bidError, setBidError] = useState(null);
   const [isBidding, setIsBidding] = useState(false);
@@ -146,6 +147,37 @@ export const LiveAuctionPage = () => {
             </button>
           </div>
 
+          {rtmOffer && (
+            <Card className="border-primary/40 bg-primary/10 mb-4 flex flex-wrap items-center justify-between gap-3 p-4">
+              <div>
+                <p className="text-sm font-bold text-foreground">
+                  Right to Match (RTM) Available — {rtmOffer.rtmTeamName}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Match highest bid of <CurrencyAmount amount={rtmOffer.matchedAmount} />?
+                </p>
+              </div>
+              {myTeam?.id === rtmOffer.rtmTeamId && (
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => sendRtmDecision(rtmOffer.playerId, "exercise")}
+                  >
+                    Exercise RTM
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => sendRtmDecision(rtmOffer.playerId, "decline")}
+                  >
+                    Decline
+                  </Button>
+                </div>
+              )}
+            </Card>
+          )}
           <PlayerCenterStage skillsProfile={currentSkillsProfile} />
 
           {isAdmin && (

@@ -31,6 +31,17 @@ export const auctionsApi = {
   joinAsPlayer: (claimCode) => apiClient.post("/auctions/join-as-player", { claimCode }).then((r) => r.data),
   updatePlayer: (playerId, input) => apiClient.patch(`/players/${playerId}`, input).then((r) => r.data),
   removePlayer: (playerId) => apiClient.delete(`/players/${playerId}`).then((r) => r.data),
+  importPlayersPreview: (auctionId, file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return apiClient
+      .post(`/auctions/${auctionId}/players/import-preview`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
+      .then((r) => r.data);
+  },
+  importPlayersConfirm: (auctionId, players) =>
+    apiClient.post(`/auctions/${auctionId}/players/import-confirm`, { players }).then((r) => r.data),
 
   nextPlayer: (auctionId, playerId) =>
     apiClient.post(`/auctions/${auctionId}/next-player`, playerId ? { playerId } : {}).then((r) => r.data),

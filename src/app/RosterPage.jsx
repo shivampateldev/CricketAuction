@@ -9,6 +9,7 @@ import { Input } from "../components/ui/Input";
 import { Button } from "../components/ui/Button";
 import { Spinner } from "../components/ui/Spinner";
 import { SKILLS } from "../lib/skills";
+import { ExcelPlayerImport } from "../features/auction-setup/components/ExcelPlayerImport";
 
 const isReady = (p) => !!(p && p.displayName && SKILLS.every(({ key }) => p[key] != null));
 
@@ -109,6 +110,7 @@ export const RosterPage = () => {
       subtitle={`"${auction.name}" — share codes, price players who've joined, then publish.`}
       maxWidth="max-w-3xl"
     >
+      <ExcelPlayerImport auctionId={auctionId} onImported={invalidate} />
       <Card className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-foreground">Share codes</h3>
         <div className="flex flex-wrap items-center gap-2 text-sm">
