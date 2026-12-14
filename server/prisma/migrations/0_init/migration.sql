@@ -1,4 +1,4 @@
-﻿-- CreateEnum
+-- CreateEnum
 CREATE TYPE "PlatformRole" AS ENUM ('admin', 'team_leader', 'viewer', 'player', 'scorer');
 
 -- CreateEnum
