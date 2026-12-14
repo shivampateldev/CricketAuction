@@ -31,12 +31,12 @@ export const ExcelPlayerImport = ({ auctionId, onImported }) => {
   });
 
   const confirmMutation = useMutation({
-    mutationFn: (validPlayers) => auctionsApi.importPlayersConfirm(auctionId, validPlayers),
-    onSuccess: () => {
+    mutationFn: (validPlayers) => auctionsApi.importPlayersConfirm(auctionId, validPlayers, true),
+    onSuccess: (data) => {
       setPreview(null);
       setRows([]);
       setError(null);
-      onImported?.();
+      onImported?.(data);
     },
     onError: (err) => {
       setError(err?.response?.data?.message ?? err.message ?? "Failed to import players");
@@ -185,7 +185,7 @@ export const ExcelPlayerImport = ({ auctionId, onImported }) => {
               disabled={validRows.length === 0 || confirmMutation.isPending}
               onClick={() => confirmMutation.mutate(validRows)}
             >
-              {confirmMutation.isPending ? "Importing..." : `Confirm Import (${validRows.length})`}
+              {confirmMutation.isPending ? "Publishing..." : `Publish Roster (${validRows.length})`}
             </Button>
           </div>
         </div>

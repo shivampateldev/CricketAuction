@@ -206,6 +206,7 @@ export const playerImportService = {
       rtmEligible?: boolean;
       metadata?: Record<string, unknown>;
     }>,
+    publish = false,
   ) {
     const auction = await prisma.auction.findUnique({ where: { id: auctionId, deletedAt: null } });
     if (!auction) throw new NotFoundError("Auction not found");
@@ -235,16 +236,23 @@ export const playerImportService = {
         data: {
           auctionId,
           actorId: adminId,
-          action: "players.import_excel",
+          action: publish ? "players.import_and_publish" : "players.import_excel",
           targetType: "auction",
           targetId: auctionId,
-          metadata: { importedCount: created.count },
+          metadata: { importedCount: created.count, published: publish },
         },
       });
+
+      if (publish && auction.status === AUCTION_STATUS.DRAFT) {
+        await tx.auction.update({
+          where: { id: auctionId },
+          data: { status: AUCTION_STATUS.READY },
+        });
+      }
 
       return created;
     });
 
-    return { importedCount: result.count };
+    return { importedCount: result.count, published: publish };
   },
 };

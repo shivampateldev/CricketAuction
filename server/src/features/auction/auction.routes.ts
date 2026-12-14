@@ -113,8 +113,9 @@ auctionRouter.post(
   authorize(ROLES.ADMIN),
   asyncHandler(async (req, res) => {
     const players = Array.isArray(req.body?.players) ? req.body.players : [];
+    const publish = Boolean(req.body?.publish);
     if (players.length === 0) throw new ValidationError("At least one valid player is required");
-    const result = await playerImportService.confirmImport(req.params.auctionId, req.user!.id, players);
+    const result = await playerImportService.confirmImport(req.params.auctionId, req.user!.id, players, publish);
     res.status(201).json(result);
   }),
 );

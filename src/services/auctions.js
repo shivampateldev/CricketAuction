@@ -40,8 +40,8 @@ export const auctionsApi = {
       })
       .then((r) => r.data);
   },
-  importPlayersConfirm: (auctionId, players) =>
-    apiClient.post(`/auctions/${auctionId}/players/import-confirm`, { players }).then((r) => r.data),
+  importPlayersConfirm: (auctionId, players, publish = true) =>
+    apiClient.post(`/auctions/${auctionId}/players/import-confirm`, { players, publish }).then((r) => r.data),
 
   nextPlayer: (auctionId, playerId) =>
     apiClient.post(`/auctions/${auctionId}/next-player`, playerId ? { playerId } : {}).then((r) => r.data),
