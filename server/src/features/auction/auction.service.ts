@@ -70,6 +70,9 @@ export const auctionService = {
   // edits it. Every other slot (unclaimed / incomplete / unpriced) is dropped.
   async publish(auctionId: string, adminId: string) {
     const auction = await getOwnedOrThrow(auctionId, adminId);
+    if (auction.status === AUCTION_STATUS.READY) {
+      return auction;
+    }
     auctionEngine.assertTransition(auction.status, AUCTION_STATUS.READY);
 
     if (auction.teams.length < 2) {
@@ -79,20 +82,25 @@ export const auctionService = {
     const slots = await playerRepository.listByAuction(auctionId, undefined, 0, 1000);
     let readyCount = 0;
     for (const slot of slots) {
-      const ready = isProfileReady(slot.profile) && slot.basePrice != null;
-      if (ready) {
+      const isDirectPlayer = Boolean(slot.name?.trim()) && slot.basePrice != null;
+      const isLegacyProfilePlayer = isProfileReady(slot.profile) && slot.basePrice != null;
+
+      if (isDirectPlayer) {
+        readyCount += 1;
+      } else if (isLegacyProfilePlayer) {
         await playerRepository.update(slot.id, {
           name: slot.profile!.displayName,
           photoUrl: slot.profile!.photoUrl ?? null,
         });
         readyCount += 1;
-      } else {
+      } else if (!slot.name && !slot.profileId) {
+        // Only drop blank unclaimed slots from legacy slot generation
         await playerRepository.softDelete(slot.id, adminId);
       }
     }
 
     if (readyCount < 1) {
-      throw new ConflictError("At least one player must be ready (joined, rated, and priced) before you can publish");
+      throw new ConflictError("At least one player with a name and base price is required before you can publish");
     }
 
     return auctionRepository.setStatus(auctionId, AUCTION_STATUS.READY);
