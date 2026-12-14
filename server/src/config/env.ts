@@ -34,6 +34,7 @@ export const env = {
       ...parsed.data.CORS_ALLOWED_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean),
       "https://ctms-3345.vercel.app",
       "https://cricketauction-git-main-shivampateldevs-projects.vercel.app",
+      "https://cricketauction-six.vercel.app",
     ]),
   ],
   isProduction: parsed.data.NODE_ENV === "production",
